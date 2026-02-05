@@ -2,12 +2,12 @@
 
 > The core skills you'll use every day: commit, review, test, and PR.
 
-## /commit
+## /commit-push
 
-**Smart commit with secret scanning.**
+**Smart commit with secret scanning and automatic push.**
 
 ```
-/commit
+/commit-push
 ```
 
 ### What It Does
@@ -16,6 +16,7 @@
 2. **Analyzes changes** — Reads `git diff` to understand what changed.
 3. **Generates commit message** — Follows Conventional Commits format.
 4. **Creates the commit** — Atomic, logically grouped.
+5. **Pushes to remote** — Pushes to origin with tracking.
 
 ### Conventional Commits Types
 
@@ -51,7 +52,7 @@ feat(auth): add JWT token refresh endpoint
 
 ### What It Does
 
-1. **Commits** — Same as `/commit` (with secret scanning)
+1. **Commits** — Same as `/commit-push` (with secret scanning)
 2. **Pushes** — Pushes to remote branch
 3. **Creates PR** — Opens a pull request with structured description
 
@@ -188,18 +189,37 @@ Adding user authentication endpoint. Implementation follows existing patterns.
 1. **Checks files** — Verifies all required files exist
 2. **Validates config** — Ensures settings.json is valid
 3. **Detects platform** — GitHub or Azure DevOps
-4. **Reports status** — Shows what's working
+4. **Checks tools** — Verifies gitleaks, CLI tools, and pre-push hook
+5. **Reports status** — Shows what's working
 
 ### Example Output
 
 ```
-✓ CLAUDE.md present
-✓ .claude/settings.json present
-✓ Skills directory present (21 skills)
-✓ Agents directory present (6 agents)
-✓ Hooks configured and executable
-✓ Standards present (10 files)
-✓ Platform: GitHub (detected from remote)
+## Framework Validation Report
+
+**Status:** VALID
+**Version:** 2.0.0
+
+### Files
+- [x] CLAUDE.md
+- [x] .claude/settings.json
+- [x] Skills: 21 found
+- [x] Agents: 6 found
+- [x] Hooks: 4 found (4 executable)
+- [x] Standards: 10 found
+
+### Platform
+- [x] Platform: GitHub
+- [x] CLI: gh installed
+- [x] Auth: Authenticated
+
+### Tools
+- [x] gitleaks: installed
+- [x] Pre-push hook: installed
+- [x] Stack tools: configured
+
+### Warnings
+(none)
 
 Framework is correctly installed.
 ```
